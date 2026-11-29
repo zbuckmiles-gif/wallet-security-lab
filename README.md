@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,60 +8,92 @@
 <title>Wallet Security Lab</title>
 <style>
 body {
-  margin: 0;
-  padding: 25px;
-  background: #101827;
-  color: white;
-  font-family: Arial, sans-serif;
+  background:#0b1220;
+  color:#e5e7eb;
+  font-family:Arial,sans-serif;
+  padding:20px;
 }
 main {
-  max-width: 420px;
-  margin: 50px auto;
-  padding: 25px;
-  background: #1e293b;
-  border-radius: 16px;
+  max-width:480px;
+  margin:25px auto;
 }
-h1 { color: #60a5fa; }
+.card {
+  background:#172235;
+  padding:20px;
+  border-radius:14px;
+  margin:16px 0;
+}
+h1 {color:#60a5fa}
 button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
-  border: 0;
-  border-radius: 8px;
-  background: #2563eb;
-  color: white;
-  font-size: 16px;
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:0;
+  border-radius:8px;
+  background:#2563eb;
+  color:white;
+  font-size:16px;
 }
-input {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 8px;
-  border: 1px solid #64748b;
+.log {
+  background:#0b1220;
+  padding:12px;
+  border-radius:8px;
+  margin-top:8px;
+  font-size:13px;
 }
-#result { margin-top: 20px; line-height: 1.6; }
-.notice { color: #fbbf24; font-size: 13px; }
+small {color:#fbbf24}
 </style>
 </head>
 <body>
 <main>
 <h1>Wallet Security Lab</h1>
-<p>Educational phishing simulation</p>
-<p class="notice">Use dummy information only. Never enter a real recovery phrase.</p>
-<button onclick="startDemo()">Start simulation</button>
-<div id="result"></div>
+<p>Interactive cybersecurity training</p>
+
+<div class="card">
+<h3>Demo Wallet</h3>
+<p id="wallet">Status: Disconnected</p>
+<button onclick="connect()">Connect Demo Wallet</button>
+</div>
+
+<div class="card">
+<h3>Attack Simulation</h3>
+<p>Observe how a deceptive website can manipulate a user.</p>
+<button onclick="simulate()">Run Attack Simulation</button>
+<p id="result">Waiting for simulation...</p>
+</div>
+
+<div class="card">
+<h3>Security Event Log</h3>
+<div id="logs">
+<div class="log">Lab initialized.</div>
+</div>
+</div>
+
+<small>Training environment only. No recovery phrases, private keys or real credentials are requested or transmitted.</small>
 </main>
+
 <script>
-function startDemo() {
- document.getElementById("result").innerHTML = `
- <h3>Simulated attack successful</h3>
- <p>A fake wallet page has persuaded a test user to submit dummy credentials.</p>
- <p><strong>Result:</strong> The simulation demonstrates how a deceptive page can expose wallet credentials.</p>
- <p><strong>Real-world lesson:</strong> A genuine recovery phrase can give an attacker control of a wallet.</p>
- <p>No credentials were collected, transmitted or stored.</p>`;
+function log(message) {
+ const item = document.createElement("div");
+ item.className = "log";
+ item.textContent = new Date().toLocaleTimeString()
+   + " — " + message;
+ document.getElementById("logs").prepend(item);
+}
+
+function connect() {
+ document.getElementById("wallet").textContent =
+ "Status: Demo connected | Network: Sepolia";
+ log("Demo wallet connected.");
+}
+
+function simulate() {
+ document.getElementById("result").textContent =
+ "Simulation successful: a test user interacted with a deceptive page. No secrets were collected.";
+ log("Simulated victim interaction.");
+ log("Credential theft risk demonstrated.");
+ log("No credentials transmitted or stored.");
 }
 </script>
 </body>
 </html>
-
